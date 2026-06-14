@@ -1,65 +1,210 @@
-import Image from "next/image";
+import { Phone, MessageSquare, ShieldCheck, GraduationCap } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { Heading } from "@/components/ui/Heading";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { FadeIn } from "@/components/ui/FadeIn";
+import { products } from "@/content/products";
+import { customers, testimonials } from "@/content/customers";
 
-export default function Home() {
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Phone,
+  MessageSquare,
+  ShieldCheck,
+  GraduationCap,
+};
+
+const stats = [
+  { value: "3M+", label: "Calls handled monthly" },
+  { value: "500K+", label: "Tickets triaged" },
+  { value: "100K+", label: "Active learners" },
+  { value: "95%", label: "Customer satisfaction" },
+];
+
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero */}
+      <Section className="relative overflow-hidden pt-32 lg:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -top-40 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(37,99,235,0.15),transparent)]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <Container narrow>
+          <FadeIn className="flex flex-col items-center text-center">
+            <Badge>Launching the future of work</Badge>
+            <Heading as="h1" className="mt-6 text-foreground">
+              AI Agents That Work{" "}
+              <span className="text-black">For You</span>
+            </Heading>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+              getgofer.ai builds intelligent agents that handle voice calls, chat
+              conversations, ticket triage, and personalized learning — so your
+              team can focus on what matters most.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <Button href="/contact" size="lg">
+                Get Started
+              </Button>
+              <Button href="/products" variant="secondary" size="lg">
+                Learn More
+              </Button>
+            </div>
+          </FadeIn>
+        </Container>
+      </Section>
+
+      {/* Logo bar */}
+      <Section className="py-16 lg:py-20">
+        <Container>
+          <FadeIn>
+            <p className="text-center text-sm font-medium uppercase tracking-widest text-muted-foreground">
+              Trusted by industry leaders
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+              {customers.map((customer) => (
+                <span
+                  key={customer.name}
+                  className="text-lg font-semibold text-muted-foreground/60 grayscale transition-colors hover:text-foreground"
+                >
+                  {customer.name}
+                </span>
+              ))}
+            </div>
+          </FadeIn>
+        </Container>
+      </Section>
+
+      {/* Products overview */}
+      <Section>
+        <Container>
+          <FadeIn className="text-center">
+            <Badge>Products</Badge>
+            <Heading as="h2" className="mt-4 text-foreground">
+              Everything you need to automate intelligently
+            </Heading>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+              Four purpose-built AI products designed to transform how your
+              organization communicates, supports, and educates.
+            </p>
+          </FadeIn>
+
+          <div className="mt-16 grid gap-8 sm:grid-cols-2">
+            {products.map((product, i) => {
+              const Icon = iconMap[product.icon];
+              return (
+                <FadeIn key={product.slug} delay={i * 0.1}>
+                  <a href={`/products/${product.slug}`} className="block h-full">
+                    <Card className="flex h-full flex-col">
+                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                        {Icon && <Icon className="h-6 w-6" />}
+                      </div>
+                      <Heading as="h3" className="text-foreground">
+                        {product.name}
+                      </Heading>
+                      <p className="mt-2 flex-1 text-muted-foreground">
+                        {product.tagline}
+                      </p>
+                      <span className="mt-4 inline-flex items-center text-sm font-medium text-brand-600">
+                        Learn more
+                        <svg
+                          className="ml-1 h-4 w-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={2}
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                          />
+                        </svg>
+                      </span>
+                    </Card>
+                  </a>
+                </FadeIn>
+              );
+            })}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Stats */}
+      <Section className="bg-brand-600">
+        <Container>
+          <FadeIn>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="text-center">
+                  <p className="text-display-md font-bold text-white">
+                    {stat.value}
+                  </p>
+                  <p className="mt-2 text-base text-brand-100">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </Container>
+      </Section>
+
+      {/* Testimonials */}
+      <Section>
+        <Container>
+          <FadeIn className="text-center">
+            <Badge>Testimonials</Badge>
+            <Heading as="h2" className="mt-4 text-foreground">
+              Loved by teams everywhere
+            </Heading>
+          </FadeIn>
+
+          <div className="mt-16 grid gap-8 lg:grid-cols-3">
+            {testimonials.map((testimonial, i) => (
+              <FadeIn key={testimonial.author} delay={i * 0.1}>
+                <Card hover={false} className="flex h-full flex-col">
+                  <blockquote className="flex-1 text-muted-foreground">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </blockquote>
+                  <div className="mt-6 border-t border-border pt-6">
+                    <p className="font-semibold text-foreground">
+                      {testimonial.author}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {testimonial.role}, {testimonial.company}
+                    </p>
+                  </div>
+                </Card>
+              </FadeIn>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* CTA */}
+      <Section className="bg-muted">
+        <Container narrow>
+          <FadeIn className="flex flex-col items-center text-center">
+            <Heading as="h2" className="text-foreground">
+              Ready to put AI to work?
+            </Heading>
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+              Join thousands of organizations using getgofer.ai to automate
+              conversations, resolve issues faster, and deliver personalized
+              learning at scale.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Button href="/contact" size="lg">
+                Get Started
+              </Button>
+              <Button href="/products" variant="outline" size="lg">
+                Explore Products
+              </Button>
+            </div>
+          </FadeIn>
+        </Container>
+      </Section>
+    </>
   );
 }
